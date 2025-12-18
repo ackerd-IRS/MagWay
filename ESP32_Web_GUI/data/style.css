@@ -1,0 +1,201 @@
+/* Base HTML styles */
+html {
+  font-family: Arial, Helvetica, sans-serif; 
+  display: inline-block; 
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.8rem; 
+  color: rgb(255, 252, 0);
+}
+
+p { 
+  font-size: 1.4rem;
+}
+
+/* Top navigation bar */
+.topnav { 
+  overflow: hidden; 
+  background-color: rgb(42, 38, 35);
+}
+
+body {  
+  margin: 0;
+}
+
+/* Main content wrapper */
+.content { 
+  padding: 1%;
+}
+
+/* Card grid layout */
+.card-grid { 
+  column-count: 2;          /* Default: 2 columns */
+  column-gap: 3rem;         /* Space between columns */
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 2rem;
+}
+
+/* Individual card styles */
+.card { 
+  display: inline-block;   
+  width: 100%;              
+  margin: 0 0 1rem 0;        /* Space below each card */
+  break-inside: avoid;       /* Avoid breaking cards across columns */
+  background-color: white; 
+  box-shadow: 2px 2px 12px 1px rgba(140, 140, 140, 0.5);
+  padding: 1rem;             /* Inner padding */
+  overflow: hidden;
+  height: auto;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 900px) {
+  .card-grid {
+    column-count: 1;
+  }
+}
+
+/* Card title styling */
+.card-title { 
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #049faa;
+}
+
+/* Value display boxes (gauges etc.) */
+.value-box {
+  width: 80px;
+  height: 20px;
+  padding: 3px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: normal;
+  color: rgb(0, 0, 0);
+  background-color: #ffffff;
+  border: 4px solid #049faa;
+  border-radius: 5px;
+  margin: 0 auto 40px;
+}
+
+/* Button container styling */
+.button-container {
+  display: flex;            /* Arrange buttons in a row */
+  justify-content: center;  /* Center align */
+  gap: 0px;                 /* No gap between buttons */
+  margin: 20px 1px;         /* Vertical spacing */
+}
+
+/* Input container styling */
+.input-container {
+  display: flex;           
+  justify-content: center; 
+  gap: 0px;               
+  margin: 50px 0 10px 0;       
+}
+
+/* General button styling */
+button {
+  font-size: 22px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  background-color: #049faa;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 8px;                 /* Space between icon and text */
+  margin: 0 5px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Stop button specific color */
+#stop-button {
+  background-color: #dc1a0f; /* Red */ 
+}
+
+#stop-button:hover {
+  background-color: #941d17; /* Darker red on hover */
+}
+
+/* Indicator container for status lights */
+.indicator-container {
+  display: flex;            
+  justify-content: center;  
+  gap: 15px;                
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: bold; 
+}
+
+.indicator-container i {
+  font-size: 38px;          /* Circle size */
+  color: rgb(255, 0, 0);    /* Default color */
+}
+
+/* Housekeeping value items */
+.value-item {
+  display: flex;
+  justify-content: space-between; /* Label left, value right */
+  margin: 4px 80px 0 80px;
+}
+
+/* Obstacle visualization container */
+.obstacle-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 10px auto;
+  width: 200px;
+  height: 80px;
+  box-shadow: 2px 2px 12px 1px rgba(4, 4, 4, 0.5);
+  background-color: #b5b3b3;
+}
+
+/* Columns for obstacles */
+.obstacle-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.obstacle-column.left {
+  margin-right: 40px;
+}
+
+.obstacle-column.right {
+  margin-left: 40px;
+}
+
+/* Individual obstacle blocks */
+.obstacle-block {
+  width: 29px;
+  height: 16px;
+  background-color: #30b300;
+  border-radius: 8px;
+}
+
+/* Arrow in the middle of obstacle visualization */
+.arrow {
+  font-size: 40px;
+  color: black;
+  background-color: #30b300;
+  margin: 0 10px;
+  border-radius: 8px;
+}
+
+/* Distance text styling */
+.distance-text {
+  margin-top: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+}

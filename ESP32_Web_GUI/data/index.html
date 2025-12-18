@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ESP_LUN&#196;TIC_GUI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" href="all.css">
+    <script src="gauge.min.js"></script>
+  </head>
+
+  <body>
+    <!-- Top navigation bar -->
+    <div class="topnav">
+      <h1>LUN&#196;TIC</h1>
+    </div>
+
+    <!-- Main content area -->
+    <div class="content">
+      <div class="card-grid">
+
+        <!-- Connection Status Card -->
+        <div class="card">
+          <p class="card-title">Connection Status</p>
+          <div class="indicator-container">
+            Pod: <i id="pod_status" class="fas fa-circle"></i>
+            Track: <i id="track_status" class="fas fa-circle"></i>
+          </div>
+        </div>
+
+        <!-- Motion Data Card -->
+        <div class="card">
+          <p class="card-title">Motion Data</p>
+
+          <!-- Position gauge -->
+          <div>
+            <canvas id="position-gauge"></canvas>
+          </div>
+          <div class="value-box" id="position-value-box">0.00</div>
+
+          <!-- Speed gauge -->
+          <div>
+            <canvas id="speed-gauge"></canvas>
+          </div>
+          <div class="value-box" id="velocity-value-box">0.00</div>
+        </div>
+
+        <!-- Obstacles Card -->
+        <div class="card">
+          <p class="card-title">Obstacles</p>
+
+          <div class="obstacle-visual">
+            <!-- Left obstacles -->
+            <div class="obstacle-column left">
+              <div id="L_object1" class="obstacle-block"></div>
+              <div id="L_object2" class="obstacle-block"></div>
+              <div id="L_object3" class="obstacle-block"></div>
+            </div>
+
+            <!-- Middle arrow -->
+            <div class="obstacle-middle">
+              <i id="obstacle" class="fas fa-chevron-right arrow"></i>
+            </div>
+
+            <!-- Right obstacles -->
+            <div class="obstacle-column right">
+              <div id="R_object1" class="obstacle-block"></div>
+              <div id="R_object2" class="obstacle-block"></div>
+              <div id="R_object3" class="obstacle-block"></div>
+            </div>
+          </div>
+
+          <!-- Obstacle distance -->
+          <p class="distance-text">Distance: <span id="distance">XX</span> cm</p>
+        </div>
+
+        <!-- Housekeeping Data Card -->
+        <div class="card">
+          <p class="card-title">Housekeeping Data</p>
+          <div class="houskeeping-data-container">
+            <div class="value-item">
+              <span class="label">Coil Temperature:</span>
+              <span id="coil-temp">0</span>
+            </div>
+            <div class="value-item">
+              <span class="label">POD Temperature:</span>
+              <span id="pod-temp">0</span>
+            </div>
+            <div class="value-item">
+              <span class="label">Battery SOC:</span>
+              <span id="battery-soc">0</span>
+            </div>
+            <div class="value-item">
+              <span class="label">Battery Voltage:</span>
+              <span id="battery-voltage">0</span>
+            </div>
+            <!-- Optional POD height -->
+            <!-- <div class="value-item">
+              <span class="label">Pod height:</span>
+              <span id="pod-height">0</span>
+            </div> -->
+          </div>
+        </div>
+
+        <!-- Motion Control Card -->
+        <div class="card">
+          <p class="card-title">Motion Control</p>
+
+          <!-- Stop Spools Button -->
+          <div class="button-container">
+            <button id="spool-is" onclick="sendDirection(8)">
+              Stop Spools <i class="fas fa-power-off"></i>
+            </button>
+          </div>
+
+          <!-- Direction Buttons -->
+          <div class="button-container">
+            <button id="links-button" onclick="sendDirection(2)">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="stop-button" onclick="sendDirection(0)">
+              <i class="fas fa-stop"></i>
+            </button>
+            <button id="rechts-button" onclick="sendDirection(1)">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Calibration Card -->
+        <div class="card">
+          <p class="card-title">Calibrate</p>
+
+          <!-- Calibration buttons -->
+          <div class="button-container">
+            <button id="calibrate_start" onclick="calibrate(1)">
+              Start calibration <i class="fas fa-caret-right"></i>
+            </button>
+            <!-- Optional Stop calibration -->
+            <!-- <button id="calibrate_stop" onclick="calibrate(0)">
+              Stop calibration <i class="fas fa-stop"></i>
+            </button> -->
+          </div>
+
+          <div>Moving pod slowly for 5 seconds over track manually</div>
+
+          <!-- Manual Position Input -->
+          <div class="input-container">
+            <label for="position_set">Position:</label>
+            <input type="number" id="position_set" name="position_set" placeholder="xx">
+          </div>
+
+          <div class="button-container">
+            <button id="confirm-position" onclick="sendPosition()">Set Position</button>
+          </div>
+        </div>
+
+      </div> <!-- End of card-grid -->
+    </div> <!-- End of content -->
+
+    <!-- External JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
